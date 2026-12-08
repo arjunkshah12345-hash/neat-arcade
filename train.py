@@ -18,13 +18,13 @@ def net_of(genome, config):
 
 def skygap_fitness(genome, config, gen):
     net, tot = net_of(genome, config), 0.0
-    for k in range(3):
-        g = SkyGap(seed=gen * 7 + k, max_seconds=min(300, 60 + gen * 2))
+    for k in range(5):
+        g = SkyGap(seed=gen * 7 + k, max_seconds=min(600, 60 + gen * 4))
         o, done = g.obs(), False
         while not done:
             o, done = g.step(net.activate(o)[0] > 0.5)
         tot += g.score + g.t / (FPS * 10)
-    return tot / 3
+    return tot / 5
 
 
 def dunk_match(net, seed, side, opp=None):

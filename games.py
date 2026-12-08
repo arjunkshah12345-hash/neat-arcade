@@ -13,6 +13,22 @@ W, H = 960, 540
 FPS = 30
 
 
+def _climb_table(n=120):
+    """Max height gained after k frames of optimal flapping (SkyGap physics)."""
+    y = vy = 0.0
+    out = []
+    for _ in range(n):
+        if vy > -2:
+            vy = -8.6
+        vy = min(vy + 0.62, 13)
+        y -= vy
+        out.append(max(0.0, y))
+    return out
+
+
+CLIMB = _climb_table()
+
+
 class SkyGap:
     name = "skygap"
     n_inputs = 6
@@ -40,10 +56,15 @@ class SkyGap:
         return max(118, 190 - self.score * 0.8)
 
     def _spawn(self):
+        # Every sequence is clearable: spacing scales with speed (constant time between pipes) and the
+        # next gap centre is kept within what a perfectly flapping bird can climb in that time.
         last = self.pipes[-1]["c"] if self.pipes else H / 2
-        c = min(H - 110, max(110, last + self.rng.uniform(-170, 170)))
+        spacing = self.rng.uniform(250, 330) * self.speed / 5.0
+        frames = int((spacing - 112) / self.speed)
+        reach = min(170, 0.75 * CLIMB[min(frames, len(CLIMB) - 1)] + (self.gap - 40) / 2)
+        c = min(H - 110, max(110, last + self.rng.uniform(-reach, reach)))
         self.pipes.append({"x": self.next_x, "c": c, "g": self.gap, "passed": False})
-        self.next_x += self.rng.uniform(250, 330)
+        self.next_x += spacing
 
     def obs(self):
         ahead = [p for p in self.pipes if p["x"] + 40 > self.x - 16][:2]
