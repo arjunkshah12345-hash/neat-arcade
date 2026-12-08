@@ -1,0 +1,30 @@
+name: train
+on:
+  workflow_dispatch:
+    inputs:
+      train_minutes: {default: "240", description: "NEAT time budget per game"}
+jobs:
+  evolve:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {game: skygap, args: "--gens 150 --pop 150 --rec-seconds 60"}
+          - {game: dunkduel, args: "--gens 220 --pop 150 --rec-seconds 30"}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q neat-python==2.0.0 pillow && nproc && ffmpeg -version | head -1
+      - name: Evolve
+        run: python -u train.py --game ${{ matrix.game }} ${{ matrix.args }} --minutes ${{ inputs.train_minutes }} --workers $(nproc) --out runs/${{ matrix.game }}
+      - name: Render every recorded frame
+        run: python -u render.py runs/${{ matrix.game }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.game }}
+          path: runs/${{ matrix.game }}
+          retention-days: 30
