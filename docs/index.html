@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEAT Arcade: watching two game AIs evolve</title>
+<meta name="description" content="Two original arcade games, two players evolved from nothing with NEAT, and every frame of every champion recorded with its live neural network.">
+<meta property="og:image" content="media/skygap-poster.jpg">
+<style>
+:root{--bg:#0e0f14;--ink:#ecebe6;--dim:#8c8f9c;--line:#23252f;--o:#ffb02e;--b:#40a0ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:clamp(38px,6vw,72px);line-height:.95;letter-spacing:-.035em;margin:0 0 16px}
+h1 span{color:var(--o)}.lede{color:var(--dim);max-width:680px;font-size:18px}
+.game{margin-top:56px;border-top:1px solid var(--line);padding-top:28px}
+.game h2{font-size:34px;margin:0 0 6px;letter-spacing:-.02em}.game p{color:var(--dim);max-width:760px;margin:0 0 18px}
+video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{display:block;font-size:28px}.stat span{color:var(--dim);font-size:14px}
+.links a{display:inline-block;margin:6px 10px 0 0;padding:10px 16px;border-radius:999px;border:1px solid #3a3d4a;color:var(--ink);text-decoration:none;font-size:15px}
+.links a:hover{border-color:var(--o)}
+.how{margin-top:64px;border-top:1px solid var(--line);padding-top:28px;color:var(--dim);max-width:780px}
+.how h2{color:var(--ink)}code{color:var(--ink)}
+</style></head><body><main>
+<h1>Two game AIs, evolved<br>from <span>nothing</span>.</h1>
+<p class="lede">Each player starts as a random network with zero hidden neurons. NEAT breeds the best, mutates them, and adds neurons and connections as needed. Every frame of every generation's champion was recorded, along with its brain firing in real time. Orange connections are positive weights, blue are negative, and brightness is the live signal.</p>
+
+<section class="game">
+<h2>Sky Gap</h2>
+<p>Flap through gaps that keep shrinking while the world speeds up. Every gap sequence is physically clearable at any speed, so a run only ends when the AI makes a mistake.</p>
+<video src="media/skygap-highlights.mp4" poster="media/skygap-poster.jpg" controls muted playsinline loop autoplay></video>
+<div class="stats">
+<div class="stat"><b>99 / 100</b><span>unseen 10-minute runs survived to the end</span></div>
+<div class="stat"><b>307.4</b><span>mean gaps per 10-minute run (max 313)</span></div>
+<div class="stat"><b>150</b><span>generations · 15 hidden neurons, 23 connections at the end</span></div>
+</div>
+<div class="links"><a href="media/skygap-final.mp4">Final champion, 5-min run</a><a href="https://github.com/arjunkshah12345-hash/neat-arcade/releases/download/v1/skygap-evolution-full.mp4">Full evolution, every frame (149 min)</a></div>
+</section>
+
+<section class="game">
+<h2>Dunk Duel</h2>
+<p>One-button physics basketball. Hold to hop and swing your arm, release to shoot. Every match rolls a new gravity, player height and ball size. The AI is labelled above its head and switches sides between matches. It trained against a scripted bot and its own past champions.</p>
+<video src="media/dunkduel-highlights.mp4" poster="media/dunkduel-poster.jpg" controls muted playsinline loop></video>
+<div class="stats">
+<div class="stat"><b>124–8</b><span>wins vs losses over 200 unseen matches against the bot (68 draws)</span></div>
+<div class="stat"><b>382 : 47</b><span>points scored vs conceded</span></div>
+<div class="stat"><b>220</b><span>generations · trained against the bot and its own past champions</span></div>
+</div>
+<div class="links"><a href="media/dunkduel-final.mp4">Final champion, 6 matches</a><a href="https://github.com/arjunkshah12345-hash/neat-arcade/releases/download/v1/dunkduel-evolution-full.mp4">Full evolution, every frame (204 min)</a></div>
+</section>
+
+<section class="how">
+<h2>How it works</h2>
+<p>Both games are original and fully deterministic per seed (<code>games.py</code>). Training uses <a href="https://github.com/CodeReclaimers/neat-python" style="color:var(--ink)">neat-python</a> with 150 genomes per generation on free GitHub Actions runners (<code>train.py</code>). The renderer draws every recorded frame with no skipping (<code>render.py</code>). All benchmark numbers come from seeds the AI never trained on.</p>
+<p><a href="https://github.com/arjunkshah12345-hash/neat-arcade" style="color:var(--ink)">Source on GitHub</a></p>
+</section>
+</main></body></html>
